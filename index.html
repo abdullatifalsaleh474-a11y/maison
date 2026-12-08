@@ -248,7 +248,7 @@ total:money(total())
 fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
 .then(function(){cart=[];panel='done';render()})
 .catch(function(){btn.disabled=false;alert(L=='ar'?'تعذر إرسال الطلب، حاول مرة أخرى.':'Échec de l’envoi, réessayez.')});
-return false;
+return false;}
 document.getElementById('hl').src=LOGO;
 render();
 </script>
