@@ -1,0 +1,256 @@
+f<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Maison Raunime</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf4f0;--card:#fffaf8;--tint:#f1d9d3;--sand:#ece0d3;--ink:#3f2a21;--accent:#7a4f3c;--line:#e6d3cb;--on:#fff;--gold:#b78a62;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1f1714;--card:#2a201c;--tint:#3b2b26;--sand:#3a3029;--ink:#f4e8e1;--accent:#d9b08c;--line:#4a3a33;--on:#2a1a12}}
+:root[data-theme="dark"]{--bg:#1f1714;--card:#2a201c;--tint:#3b2b26;--sand:#3a3029;--ink:#f4e8e1;--accent:#d9b08c;--line:#4a3a33;--on:#2a1a12}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;line-height:1.6}
+<form name="orders" method="POST" data-netlify="true" hidden>
+<input name="order"><input name="name"><input name="phone"><input name="email">
+<input name="wilaya"><input name="commune"><input name="address"><input name="note">
+<textarea name="items"></textarea><input name="total">
+</form>
+body.fr{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px}
+button{font:inherit;color:inherit;cursor:pointer}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;background:var(--bg);border-bottom:1px solid var(--line)}
+.mini{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0}
+.tools{display:flex;gap:8px}
+.pill{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;font-size:15px}
+.pill.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:0 18px 60px}
+.hero{text-align:center;padding:28px 0 24px;direction:ltr}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+.door{border:0;border-radius:22px 22px 120px 120px;aspect-ratio:3/4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px}
+.door.g{background:var(--tint)}.door.b{background:var(--sand)}
+.door i{font-style:normal;font-size:clamp(54px,15vw,92px)}
+.door strong{font-size:clamp(22px,6vw,32px);color:var(--accent)}
+.note{text-align:center;margin-top:30px;font-size:15px;color:var(--accent)}
+.back{background:none;border:0;color:var(--accent);padding:16px 0 4px;font-size:16px}
+h2{font-size:34px;margin:4px 0 14px;color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;text-align:start;padding:0;display:flex;flex-direction:column}
+.tile{aspect-ratio:1;display:grid;place-items:center;font-size:64px}
+.prod.g .tile{background:var(--tint)}.prod.b .tile{background:var(--sand)}
+.pi{padding:10px 12px 12px}
+.pi div{font-size:16px}.pi b{color:var(--accent);font-size:18px}
+.ov{position:fixed;inset:0;background:rgba(30,18,12,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);color:var(--ink);width:100%;max-width:520px;max-height:92%;overflow:auto;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h3{margin:0 0 4px;font-size:26px;color:var(--accent)}
+.big{font-size:84px;text-align:center;border-radius:16px;padding:18px;margin:10px 0}
+.big.g{background:var(--tint)}.big.b{background:var(--sand)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.btn{width:100%;border:0;border-radius:99px;padding:13px;background:var(--accent);color:var(--on);font-size:18px;font-weight:700}
+.btn.ghost{background:none;color:var(--accent);border:1px solid var(--accent);margin-top:8px}
+.err{color:#b3392f;font-size:15px;min-height:22px}
+:root[data-theme="dark"] .err{color:#ff9d92}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .e{font-size:34px}.row .t{flex:1;font-size:16px}.row small{opacity:.75}
+.q{display:flex;align-items:center;gap:8px}.q button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card)}
+.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:700;padding:14px 0;color:var(--accent)}
+label{display:block;margin:10px 0 4px;font-size:15px}
+input,textarea,select{width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:11px 12px;font:inherit}
+.cod{background:var(--tint);border-radius:12px;padding:10px 12px;margin:14px 0;font-size:15px}
+.done{text-align:center;padding:20px 0}.done .big{background:none;font-size:64px}
+[dir=ltr] .num{direction:ltr}
+.contact{text-align:center;margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}.contact h3{margin:0 0 12px;color:var(--accent);font-size:24px}.soc{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.contact p{margin:12px 0 0}a.pill{text-decoration:none;color:inherit}a.btn{display:block;text-align:center;text-decoration:none;margin:0 0 8px}
+.logo{width:min(78vw,340px);height:auto;display:block;margin:0 auto}#hl{width:44px;height:44px;border-radius:50%;display:block}
+.tile img{width:100%;height:100%;object-fit:cover;display:block}.big img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block}.row .e img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two>div{min-width:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* معرض الصور المصغّرة */
+.big.has{padding:0;overflow:hidden}
+.big.has img{max-height:340px}
+.thumbs{display:flex;gap:8px;margin:0 0 12px;overflow-x:auto;padding-bottom:4px}
+.thumbs button{padding:0;border:2px solid var(--line);border-radius:10px;background:var(--card);flex:none;width:58px;height:58px;overflow:hidden}
+.thumbs button.on{border-color:var(--accent)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.hero{display:flex;align-items:center;justify-content:center;min-height:45vh;padding:16px 0}
+.logo{width:auto;max-width:100%;max-height:45vh;object-fit:contain}
+.split{max-width:400px;margin:10px auto 0;gap:12px}
+.door{aspect-ratio:1;border-radius:18px 18px 70px 70px;padding:0;overflow:hidden;position:relative}
+.door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.door.has strong{position:relative;z-index:1;margin-top:auto;width:100%;padding:18px 8px 8px;color:#fff;font-size:clamp(18px,5vw,24px);background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.about{text-align:center;margin:26px auto 0;max-width:560px;padding:20px 18px;background:var(--card);border:1px solid var(--line);border-radius:18px}
+.about h3{margin:0 0 8px;color:var(--accent);font-size:22px}
+.about p{margin:0;font-size:16px;line-height:1.8}
+/* إظهار الصور كاملة */
+.tile img,.big img,.row .e img,.thumbs img{object-fit:contain}
+.big img{max-height:60vh;cursor:zoom-in}
+.row .e img{background:var(--tint)}
+
+/* صور الصفحة الرئيسية */
+.split{align-items:start}
+.door.has{aspect-ratio:auto;justify-content:flex-start;padding:8px;border-radius:18px;gap:4px}
+.door img{position:static;inset:auto;width:100%;height:auto;object-fit:contain;border-radius:12px}
+.door.has strong{position:static;margin:0;width:auto;padding:6px 0 2px;background:none;color:var(--accent)}
+
+/* تكبير الصورة */
+.lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;padding:12px}
+.lb img{max-width:100%;max-height:100%;object-fit:contain}
+.lb button{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-end:14px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.2);color:#fff;font-
+</style>
+</head>
+<body>
+<header>
+<button class="mini" onclick="go('home')" aria-label="Maison Raunime"><img id="hl" alt="Maison Raunime" width="44" height="44"></button>
+<div class="tools"><button class="pill" id="lg" onclick="setLang()"></button><button class="pill" id="ct" onclick="openCart()"></button></div>
+</header>
+<main id="app"></main>
+<div id="layer"></div>
+<script>
+var LOGO='logo.webp.jpg';
+var SHEET_URL='https://script.google.com/a/macros/medicoclinic.net/s/AKfycbyu-QiEVyPacp-P-YaRMO_VG-6xvztgmaKeCqK37zLBYnAPcf_nJgj7GWY4TuevgM6j/exec'
+var NT={
+ar:{l:'ملاحظات (اختياري)',p:'أي ملاحظة على الطلب، مثل اللون أو وقت التوصيل المناسب'},
+fr:{l:'Note (facultatif)',p:'Une remarque sur la commande, par ex. couleur ou horaire de livraison'}
+};
+var AB={
+ar:{h:' Maison Raunime',p:'علامة تركية في عالم أزياء الأطفال تصاميم مختارة بعناية، وقطن 100% لنعومة تليق بأطفالكم.'},
+fr:{h:' Maison Raunime',p:'marque turque de mode enfantine, où la qualité est au cœur de chaque création des collections raffinées en coton 100 %, pensées pour le bien-être des enfants.'}
+};
+var IMG_G='images/girls.jpg',IMG_B='images/boys.jpg';
+var waUrl='https://wa.me/905347849510',CUR='$',L='ar',view='home',G='g',C='all',cart=[],sel=null,age='',panel=null,order='',pix=0;
+var T={
+ar:{slogan:'الأناقة منذ العمر الأول',girls:'بنات',boys:'أولاد',gs:'فساتين وبلوزات وأحذية',bs:'قمصان وبناطيل وأحذية',all:'الكل',back:'رجوع',
+cats:{dress:'فساتين',top:'بلوزات وقمصان',pants:'بناطيل',shoes:'أحذية',jacket:'جاكيتات ومعاطف'},
+age:'اختاري/اختر العمر',pick:'اختر العمر',add:'أضف إلى السلة',needAge:'اختر العمر أولاً.',cart:'السلة',empty:'السلة فارغة. تصفّح الأقسام وأضف قطعك المفضلة.',total:'المجموع',next:'متابعة الطلب',
+name:'الاسم الكامل',email:'البريد الإلكتروني',phone:'رقم الهاتف',addr:'العنوان الكامل بالتفصيل',cod:'الدفع عند الاستلام.',confirm:'تأكيد الطلب',close:'إغلاق',
+thanks:'تم استلام طلبك',thx2:'سنتواصل معك على رقم الهاتف لتأكيد التوصيل. الدفع عند الاستلام.',orderNo:'رقم الطلب',home:'العودة للرئيسية',lang:'Français',remove:'حذف',follow:'تابعنا وتواصل معنا',waSend:'أرسل الطلب عبر واتساب',waMsg:'طلب جديد من Maison Raunime',mo:'أشهر',yr:'سنوات',age2:'العمر',fn:'الاسم الأول',ln:'اسم العائلة',wil:'الولاية',pickW:'اختر الولاية',com:'البلدية',addrPh:'الحي، الشارع، رقم المبنى أو المنزل، أقرب معلم'},
+fr:{slogan:'L’élégance dès le premier âge.',girls:'Filles',boys:'Garçons',gs:'Robes, blouses et chaussures',bs:'Chemises, pantalons et chaussures',all:'Tout',back:'Retour',
+cats:{dress:'Robes',top:'Hauts et chemises',pants:'Pantalons',shoes:'Chaussures',jacket:'Vestes et manteaux'},
+age:'Choisir l’âge',pick:'Choisir l’âge',add:'Ajouter au panier',needAge:'Veuillez d’abord choisir l’âge.',cart:'Panier',empty:'Votre panier est vide. Parcourez les rayons et ajoutez vos coups de cœur.',total:'Total',next:'Passer la commande',
+name:'Nom complet',email:'E-mail',phone:'Téléphone',addr:'Adresse complète et détaillée',cod:'Paiement à la livraison.',confirm:'Confirmer la commande',close:'Fermer',
+thanks:'Commande reçue',thx2:'Nous vous appellerons pour confirmer la livraison. Paiement à la livraison.',orderNo:'N° de commande',home:'Retour à l’accueil',lang:'العربية',remove:'Retirer',follow:'Suivez-nous et contactez-nous',waSend:'Envoyer la commande sur WhatsApp',waMsg:'Nouvelle commande Maison Raunime',mo:'mois',yr:'ans',age2:'Âge',fn:'Prénom',ln:'Nom',wil:'Wilaya',pickW:'Choisir la wilaya',com:'Commune',addrPh:'Quartier, rue, n° du bâtiment ou de la maison, point de repère'}};
+/* المنتجات: [القسم g/b , الفئة , رمز , الاسم عربي , الاسم فرنسي , السعر بالدينار , الصور]
+   الصور: إما نص واحد 'images/a.jpg' أو مصفوفة ['images/a.jpg','images/a-back.jpg','images/a-side.jpg']
+   أول صورة في المصفوفة هي التي تظهر في القائمة والسلة */
+var P=[
+['g','dress','','فستان بني','Robe chocolat',5500,['images/m1-1.jpg','images/m1-2.jpg','images/m1-3.jpg','images/m1-4.jpg','images/m1-5.jpg','images/m1-6.jpg']],
+['g','dress','','فستان رمادي','Robe girse ',6500,['images/m2-1.jpg','images/m2-2.jpg']],
+['g','dress','',' بلوزة بياقة دائرية ','Blouse Col Claudine ',4500,['images/m3-1.jpg','images/m3-2.jpg']],
+['g','dress','',' فستان خمري قاطيفة ','Robe en Velours Bordeaux ',6000,['images/m4-1.jpg','images/m4-2.jpg']],
+['g','dress','','فستان قاطيفة أسود  ','Robe en Velours noir ',4500,'images/m5.jpg'],
+['g','dress','','بنطلون قاطيفة خمري  ','Pantalon en velours Bordeaux',6500,['images/m6-1.jpg','images/m6-2.jpg']],
+['b','top','',' طقم قطعتين ',' Ensemble deux pièce ',7500,['images/e1-1.jpg','images/e1-2.jpg','images/e1-3.jpg']],
+['b','top','','جيليه مبطن ','Gilet Matelassé',5000,['images/e2-1.jpg','images/e2-2.jpg','images/e2-3.jpg']],
+['b','top','','جاكيت بني ','Veste Sherpa Marron ',7000,['images/e3-1.jpg','images/e3-2.jpg','images/e3-3.jpg']],
+['b','top','','قميص جينز ازرق فاتح  ','Chemise en Jean bleu clair',5800,['images/e4-1.jpg','images/e4-2.jpg']],
+['b','top','',' جاكيت  مبطن','Veste matelassée à col en velours ',8000,['images/e5-1.jpg','images/e5-2.jpg','images/e5-3.jpg']],
+['b','top','','جاكيت من جهتين ',' Veste réversible  ',8000,['images/e6-1.jpg','images/e6-2.jpg','images/e6-3.jpg','images/e6-4.jpg']],
+['b','top','','قميص قاطيفة بني ','Veste en velours Marron',4500,['images/e7-1.jpg','images/e7-2.jpg','images/e7-3.jpg']],
+['b','top','',' بنطلون قاطيفة','Pantalon velours',6500,['images/e8-1.jpg','images/e8-2.jpg']],
+['b','top','',' بنطلون قاطيفة',' Pantalon velours marron',6500,['images/e9-1.jpg','images/e9-2.jpg']]
+
+
+
+
+
+
+
+].map(function(a,i){var im=[].concat(a[6]||[]);return{id:i,g:a[0],c:a[1],e:a[2],ar:a[3],fr:a[4],p:a[5],imgs:im,img:im[0]||''}});
+var WA='أدرار|الشلف|الأغواط|أم البواقي|باتنة|بجاية|بسكرة|بشار|البليدة|البويرة|تمنراست|تبسة|تلمسان|تيارت|تيزي وزو|الجزائر|الجلفة|جيجل|سطيف|سعيدة|سكيكدة|سيدي بلعباس|عنابة|قالمة|قسنطينة|المدية|مستغانم|المسيلة|معسكر|ورقلة|وهران|البيض|إليزي|برج بوعريريج|بومرداس|الطارف|تندوف|تيسمسيلت|الوادي|خنشلة|سوق أهراس|تيبازة|ميلة|عين الدفلى|النعامة|عين تموشنت|غرداية|غليزان|المغير|المنيعة|أولاد جلال|برج باجي مختار|بني عباس|تيميمون|تقرت|جانت|عين صالح|عين قزام'.split('|');
+var WF='Adrar|Chlef|Laghouat|Oum El Bouaghi|Batna|Béjaïa|Biskra|Béchar|Blida|Bouira|Tamanrasset|Tébessa|Tlemcen|Tiaret|Tizi Ouzou|Alger|Djelfa|Jijel|Sétif|Saïda|Skikda|Sidi Bel Abbès|Annaba|Guelma|Constantine|Médéa|Mostaganem|M’Sila|Mascara|Ouargla|Oran|El Bayadh|Illizi|Bordj Bou Arréridj|Boumerdès|El Tarf|Tindouf|Tissemsilt|El Oued|Khenchela|Souk Ahras|Tipaza|Mila|Aïn Defla|Naâma|Aïn Témouchent|Ghardaïa|Relizane|El M’Ghair|El Menia|Ouled Djellal|Bordj Badji Mokhtar|Béni Abbès|Timimoun|Touggourt|Djanet|In Salah|In Guezzam'.split('|');
+function wopts(){return (L=='ar'?WA:WF).map(function(w,i){return '<option value="'+(i+1)+'">'+(i<9?'0':'')+(i+1)+' - '+w+'</option>'}).join('')}
+var AG=[['0–3','m'],['3–6','m'],['6–12','m'],['1–2','y'],['2–3','y'],['4–5','y'],['6–7','y'],['8–9','y'],['10–11','y'],['12–14','y']];
+function t(k){return T[L][k]}
+function ageL(a){return a[0]+' '+(a[1]=='m'?t('mo'):t('yr'))}
+function money(n){return n.toLocaleString('en-US')+(L=='ar'?' دج':' DA')}
+function pic(p){return p.img?'<img src="'+p.img+'" alt="">':p.e}
+function pn(p){return L=='ar'?p.ar:p.fr}
+function go(v,g){view=v;if(g){G=g;C='all'}render();window.scrollTo(0,0)}
+function setLang(){L=L=='ar'?'fr':'ar';render()}
+function render(){
+var d=document.documentElement;d.lang=L;d.dir=L=='ar'?'rtl':'ltr';document.body.className=L=='fr'?'fr':'';
+document.getElementById('lg').textContent=t('lang');
+var n=cart.reduce(function(s,i){return s+i.q},0);
+document.getElementById('ct').textContent='🛍️ '+t('cart')+(n?' ('+n+')':'');
+var h='';
+if(view=='home'){
+h='<section class="hero"><img class="logo" src="'+LOGO+'" alt="Maison Raunime, French inspired children’s wear"></section>'+
+'<div class="split"><button class="door has g" onclick="go(\'shop\',\'g\')"><img src="'+IMG_G+'" alt=""><strong>'+t('girls')+'</strong></button><button class="door has b" onclick="go(\'shop\',\'b\')"><img src="'+IMG_B+'" alt=""><strong>'+t('boys')+'</strong></button></div>'+
+'<p class="note">'+t('cod')+'</p>'+
+'<section class="about"><h3>'+AB[L].h+'</h3><p>'+AB[L].p+'</p></section>'+
+'<section class="contact"><h3>'+t('follow')+'</h3><div class="soc"><a class="pill" href="https://www.instagram.com/maisonraunime?cnvx=MW10Z3NmYmtpd" target="_blank" rel="noopener">Instagram</a><a class="pill" href="https://www.facebook.com/share/1EavqMnMCC/" target="_blank" rel="noopener">Facebook</a><a class="pill" href="https://wa.me/905347849510" target="_blank" rel="noopener">WhatsApp</a></div><p class="num">+90 534 784 95 10</p></section>';
+}else{
+h='<button class="back" onclick="go(\'home\')">'+(L=='ar'?'→ ':'← ')+t('back')+'</button><h2>'+t(G=='g'?'girls':'boys')+'</h2><div class="grid">'+
+P.filter(function(p){return p.g==G}).map(function(p){
+return'<button class="prod '+p.g+'" onclick="openProd('+p.id+')"><div class="tile">'+pic(p)+'</div><div class="pi"><div>'+pn(p)+'</div><b class="num">'+money(p.p)+'</b></div></button>'}).join('')+'</div>';
+}
+document.getElementById('app').innerHTML=h;
+drawLayer();
+}
+/* معرض الصور */
+function bigPic(p){
+if(!p.imgs.length)return '<div class="big '+p.g+'">'+p.e+'</div>';
+return '<div class="big has '+p.g+'"><img src="'+p.imgs[pix]+'" alt=""></div>';
+}
+function thumbs(p){
+if(p.imgs.length<2)return '';
+return '<div class="thumbs">'+p.imgs.map(function(s,i){
+return '<button type="button" class="'+(i==pix?'on':'')+'" onclick="setPix('+i+')" aria-label="'+(i+1)+'/'+p.imgs.length+'"><img src="'+s+'" alt=""></button>'}).join('')+'</div>';
+}
+function setPix(i){pix=i;drawLayer()}
+function openProd(id){sel=P[id];age='';pix=0;panel='prod';drawLayer()}
+function openCart(){panel='cart';drawLayer()}
+function closeP(){panel=null;drawLayer()}
+function drawLayer(){
+var el=document.getElementById('layer');
+if(!panel){el.innerHTML='';return}
+var b='';
+if(panel=='prod'){
+b='<h3>'+pn(sel)+'</h3><b class="num" style="font-size:22px">'+money(sel.p)+'</b>'+bigPic(sel)+thumbs(sel)+'<label>'+t('age2')+'</label><div class="opts">'+
+AG.map(function(a,i){return'<button class="pill'+(age===String(i)?' on':'')+'" onclick="age=\''+i+'\';drawLayer()">'+ageL(a)+'</button>'}).join('')+'</div><div class="err" id="er"></div><button class="btn" onclick="addCart()">'+t('add')+'</button><button class="btn ghost" onclick="closeP()">'+t('close')+'</button>';
+}else if(panel=='cart'){
+if(!cart.length){b='<h3>'+t('cart')+'</h3><p>'+t('empty')+'</p><button class="btn ghost" onclick="closeP()">'+t('close')+'</button>'}
+else{b='<h3>'+t('cart')+'</h3>'+cart.map(function(i,k){var p=P[i.id];return'<div class="row"><div class="e">'+pic(p)+'</div><div class="t">'+pn(p)+'<br><small>'+t('age2')+': '+ageL(AG[i.a])+' · <span class="num">'+money(p.p)+'</span></small></div><div class="q"><button onclick="qty('+k+',-1)" aria-label="-">−</button><span>'+i.q+'</span><button onclick="qty('+k+',1)" aria-label="+">+</button></div></div>'}).join('')+
+'<div class="tot"><span>'+t('total')+'</span><span class="num">'+money(total())+'</span></div><button class="btn" onclick="panel=\'form\';drawLayer()">'+t('next')+'</button><button class="btn ghost" onclick="closeP()">'+t('close')+'</button>'}
+}else if(panel=='form'){
+b='<h3>'+t('confirm')+'</h3><form onsubmit="return place(event)"><div class="two"><div><label for="f1">'+t('fn')+'</label><input id="f1" required autocomplete="given-name"></div><div><label for="f6">'+t('ln')+'</label><input id="f6" required autocomplete="family-name"></div></div><label for="f2">'+t('email')+'</label><input id="f2" type="email" required autocomplete="email" dir="ltr"><label for="f3">'+t('phone')+'</label><input id="f3" type="tel" required autocomplete="tel" dir="ltr"><label for="f5">'+t('wil')+'</label><select id="f5" required><option value="">'+t('pickW')+'</option>'+wopts()+'</select><label for="f7">'+t('com')+'</label><input id="f7" required autocomplete="address-level2"><label for="f4">'+t('addr')+'</label><textarea id="f4" rows="3" required placeholder="'+t('addrPh')+'" autocomplete="street-address"></textarea>'+'<label for="f8">'+NT[L].l+'</label><textarea id="f8" rows="2" placeholder="'+NT[L].p+'"></textarea>'+
+'<div class="cod">💵 '+t('cod')+' · '+t('total')+': <b class="num">'+money(total())+'</b></div><button class="btn" type="submit">'+t('confirm')+'</button></form><button class="btn ghost" onclick="panel=\'cart\';drawLayer()">'+t('back')+'</button>';
+}else{
+b='<div class="done"><div class="big">🧸</div><h3>'+t('thanks')+'</h3><p>'+t('thx2')+'</p><p>'+t('orderNo')+': <b class="num">'+order+'</b></p><a class="btn" href="'+waUrl+'" target="_blank" rel="noopener">'+t('waSend')+'</a>'+t('waSend')+'</a><button class="btn" onclick="closeP();go(\'home\')">'+t('home')+'</button></div>';
+}
+el.innerHTML='<div class="ov" onclick="if(event.target==this)closeP()"><div class="sheet" role="dialog" aria-modal="true">'+b+'</div></div>';
+}
+function addCart(){
+if(age===''){document.getElementById('er').textContent=t('needAge');return}
+var a=+age,f=cart.filter(function(i){return i.id==sel.id&&i.a==a})[0];
+if(f)f.q++;else cart.push({id:sel.id,a:a,q:1});
+panel='cart';render();
+}
+function qty(k,d){cart[k].q+=d;if(cart[k].q<1)cart.splice(k,1);render();panel='cart';drawLayer()}
+function total(){return cart.reduce(function(s,i){return s+P[i.id].p*i.q},0)}
+function place(e){
+e.preventDefault();
+var btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+order='MR-'+Math.floor(10000+Math.random()*89999);
+var ws=document.getElementById('f5');
+var data={
+order:order,
+name:document.getElementById('f1').value+' '+document.getElementById('f6').value,
+phone:document.getElementById('f3').value,
+email:document.getElementById('f2').value,
+wilaya:ws.options[ws.selectedIndex].text,
+commune:document.getElementById('f7').value,
+address:document.getElementById('f4').value,
+note:(document.getElementById('f8')||{value:''}).value,
+items:cart.map(function(i){var p=P[i.id];return '• '+p.ar+' / '+p.fr+' ('+ageL(AG[i.a])+') x'+i.q+' = '+money(p.p*i.q)}).join('\n'),
+total:money(total())
+};
+fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)})
+.then(function(){cart=[];panel='done';render()})
+.catch(function(){btn.disabled=false;alert(L=='ar'?'تعذر إرسال الطلب، حاول مرة أخرى.':'Échec de l’envoi, réessayez.')});
+return false;
+document.getElementById('hl').src=LOGO;
+render();
+</script>
+</body>
+</html>
